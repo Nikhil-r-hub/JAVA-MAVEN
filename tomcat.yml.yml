@@ -1,0 +1,17 @@
+---
+- hosts: all
+  become: yes  # Usually required to write to /opt/tomcat
+  tasks:
+    - name: Copy WAR file to Tomcat webapps
+      ansible.builtin.copy:
+        src: /tmp/deploy/hello-world-war-1.0.0.war
+        dest: /opt/tomcat/webapps/hello-world-war-1.0.0.war
+        mode: '0644'
+        owner: tomcat  # Recommended: set the owner to your tomcat user
+        group: tomcat
+
+    - name: Restart Tomcat to deploy changes
+      ansible.builtin.systemd:
+        name: tomcat
+        state: restarted
+
